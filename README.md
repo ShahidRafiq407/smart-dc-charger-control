@@ -17,6 +17,15 @@ flowchart TD
 - The PlatformIO firmware models charging states with synthetic voltage and current values.
 - The 3 kW label is a design target. The documented work covers the low-voltage control demonstrator.
 
+## Components
+
+| Component | Use | Verified model or detail |
+| --- | --- | --- |
+| ESP32 Dev Module | Runs the charger-state demonstrator | PlatformIO esp32dev target |
+| I2C character LCD | Shows the selected state and simulated readings | Firmware configures address 0x27 and a 16 by 4 layout |
+| Push button | Requests a state change | GPIO4 input |
+| Relay command channel | Represents the load-side request | GPIO5 logic output |
+
 ## Pin assignments
 
 | Board | Signal | Pin | Notes |
@@ -38,5 +47,11 @@ flowchart TD
 
 ## Source files
 
+- [source/firmware/platformio.ini](source/firmware/platformio.ini)
+- [source/firmware/src/main.cpp](source/firmware/src/main.cpp)
 - [source/platformio.ini](source/platformio.ini)
 - [source/src/main.cpp](source/src/main.cpp)
+
+## Release notes
+
+- The released firmware logs its relay request and keeps the load interface high impedance. Voltage and current remain simulated.
