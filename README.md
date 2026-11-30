@@ -16,3 +16,27 @@ flowchart TD
 
 - The PlatformIO firmware models charging states with synthetic voltage and current values.
 - The 3 kW label is a design target. The documented work covers the low-voltage control demonstrator.
+
+## Pin assignments
+
+| Board | Signal | Pin | Notes |
+| --- | --- | --- | --- |
+| ESP32 Dev Module | Start button | GPIO4 | Firmware button input. |
+| ESP32 Dev Module | Charge relay command | GPIO5 | Logic output for a disconnected load test. |
+| ESP32 Dev Module | I2C LCD SDA | GPIO21 | Explicit Wire initialization. |
+| ESP32 Dev Module | I2C LCD SCL | GPIO22 | Explicit Wire initialization. |
+
+## Setup and verification
+
+1. Open the ESP32 PlatformIO project and build the demonstrator.
+2. Power the controller over USB and exercise the button and display with the load stage disconnected.
+3. Review the simulated voltage and current as the state changes.
+
+## Configuration notes
+
+- Pin source: src/main.cpp, SHA-256 prefix 5d65e4707315. The numerical readings are generated in firmware.
+
+## Source files
+
+- [source/platformio.ini](source/platformio.ini)
+- [source/src/main.cpp](source/src/main.cpp)
